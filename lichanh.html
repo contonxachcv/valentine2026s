@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Valentine - Lá Bài Bí Ẩn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Courgette&family=Dancing+Script&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      padding: 15px;
+      background: #d9c2a6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+
+    .frame {
+      width: 90%;
+      max-width: 800px;
+      background: white;
+      padding: 30px;
+      border: 12px solid #000;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: visible;
+    }
+
+    .decor-flower {
+      position: absolute;
+      width: 180px;
+      height: auto;
+      opacity: 0;
+      z-index: 10;
+      pointer-events: none;
+      animation: flowerAppear 2s ease-out forwards 0.5s;
+    }
+
+    .decor-flower.left { top: -60px; left: -60px; transform: rotate(-15deg); }
+    .decor-flower.right { top: -60px; right: -75px; transform: rotate(15deg); }
+
+    @keyframes flowerAppear {
+      0% { opacity: 0; transform: scale(0.6) translateY(40px) rotate(var(--rotate, 0deg)); }
+      100% { opacity: 0.95; transform: scale(1) translateY(0) rotate(var(--rotate, 0deg)); }
+    }
+
+    .title {
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.2rem;
+      color: #1a0f05;
+      margin: 0 0 30px;
+      opacity: 0;
+      animation: fadeIn 1.5s forwards 0.5s;
+    }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+    }
+
+    .photos-left {
+      flex: 1;
+      min-width: 280px;
+      max-width: 380px;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card-container {
+      perspective: 1000px;
+      height: 240px;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      cursor: pointer;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .card.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    .card-back {
+      background: #f5f0e8 url('anh/labai.png') center / contain no-repeat;
+      color: #5d2e1e;
+      font-family: 'Great Vibes', cursive;
+      font-weight: 600;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-back::before {
+      font-size: 2.8rem;
+      margin-top: 10px;
+      letter-spacing: 2px;
+      color: #8B4513;
+      text-align: center;
+      width: 100%;
+    }
+
+    .card-back::after {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: #c71585;
+      margin-bottom: 15px;
+      opacity: 0.9;
+    }
+
+    .card-front {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #ffe4e1 0%, #fff0f5 100%);
+      flex-direction: column;
+      font-family: 'Dancing Script', cursive;
+      color: #4a0e0e;
+      font-size: 1.3rem;
+    }
+
+    .surprise-img {
+      max-width: 75%;
+      max-height: 55%;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #c71585;
+      font-family: 'Courgette', cursive;
+    }
+
+    /* Hiệu ứng mượt cho thẻ chuyển trang */
+    .smooth-redirect {
+      transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .smooth-redirect.clicking {
+      transform: scale(1.12) translateY(-12px);
+      opacity: 0.35;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+
+    .smooth-redirect.clicking .card-front,
+    .smooth-redirect.clicking .card-back {
+      opacity: 0.4;
+    }
+
+    /* Modal lá thư */
+    #letter-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    #letter-modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .letter-wrapper {
+      width: 85vw;
+      max-width: 920px;
+      aspect-ratio: 16 / 9;
+      background: url('anh/backlathu.png') center/cover no-repeat;
+      border-radius: 20px;
+      box-shadow: 0 25px 70px rgba(0,0,0,0.65);
+      overflow: hidden;
+      position: relative;
+      cursor: default;
+      transform: scale(0.65) rotateX(15deg) translateY(30px);
+      opacity: 0;
+      transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    #letter-modal.active .letter-wrapper {
+      transform: scale(1) rotateX(0deg) translateY(0);
+      opacity: 1;
+    }
+
+    .letter-content {
+      position: absolute;
+      inset: 6% 9% 9% 9%;
+      background: rgba(255, 248, 240, 0.93);
+      border: 3px dashed #c71585;
+      border-radius: 14px;
+      padding: 5% 7%;
+      overflow-y: auto;
+      font-family: 'Dancing Script', cursive;
+      color: #3a0a0a;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    .letter-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: #c71585;
+      text-align: center;
+      margin: 0 0 1.2rem 0;
+      line-height: 1.1;
+    }
+
+    #typed-text {
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .letter-sign {
+      text-align: right;
+      font-size: 2rem;
+      color: #8b0000;
+      padding-top: 1.8rem;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    .small-heart { color: #ff1493; font-size: 2.4rem; }
+    .calendar-right {
+      flex: 1;
+      min-width: 280px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 1.2s forwards 1.6s;
+    }
+
+    .month { font-family: 'Parisienne', cursive; font-size: 2.2rem; color: #2c1a0d; margin-bottom: 15px; }
+
+    table { 
+      margin: 0 auto; 
+      border-collapse: collapse; 
+      font-size: 1.1rem; 
+      width: 100%; 
+      max-width: 360px; 
+    }
+
+    th, td { 
+      padding: 10px; 
+      border: 1px solid #eee; 
+      text-align: center; 
+      position: relative; 
+    }
+
+    th { background: #f8f8f8; font-weight: bold; }
+
+    .valentines-day {
+      background: #fff0f0;
+      font-weight: bold;
+      position: relative;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+
+    .valentines-day::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 180%;
+      height: 180%;
+      background: url('anh/traitim.png') center/contain no-repeat;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.9;
+      animation: heartbeat-child 1.2s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,40%,80%,100% { transform: scale(1); }
+      20% { transform: scale(1.25); }
+      60% { transform: scale(1.15); }
+    }
+
+    @keyframes heartbeat-child {
+      0%,40%,80%,100% { transform: translate(-50%, -50%) scale(1); }
+      20% { transform: translate(-50%, -50%) scale(1.12); }
+      60% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    @media (max-width: 800px) {
+      .content { flex-direction: column; gap: 30px; }
+      .photos { grid-template-columns: repeat(2, 1fr); }
+      .title { font-size: 3.5rem; }
+      .decor-flower { width: 140px; }
+    }
+
+    @media (max-width: 500px) {
+      .photos { grid-template-columns: 1fr; }
+      .letter-wrapper { width: 94vw; }
+      .letter-content { font-size: clamp(1.1rem, 4.5vw, 1.6rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="frame">
+    <img src="anh/left.PNG" class="decor-flower left" alt="Hoa trang trí">
+    <img src="anh/right.png" class="decor-flower right" alt="Hoa trang trí">
+
+    <h1 class="title">Happy Valentine</h1>
+
+    <div class="content">
+      <div class="photos-left">
+        <div class="photos">
+
+          <!-- Lá bài 1 - Mở thư -->
+          <div class="card-container">
+            <div class="card" id="letter-card">
+              <div class="card-face card-back"></div>
+              <div class="card-face card-front">
+                <div style="font-size:1.8rem; color:#c71585;">Mở thư...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lá bài 2 - Chuyển trang mượt mà -->
+          <div class="card-container">
+            <div class="card smooth-redirect" id="go-to-page2">
+              <div class="card-face card-back"></div>
+              <div class="card-face card-front">
+                <img class="surprise-img" src="https://images.unsplash.com/photo-1529336953128-a85760f58cb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="">
+                <div class="caption">Cùng nhau mãi nhé! ❤️</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lá bài 3 - Chuyển sang love/index.html -->
+          <div class="card-container">
+            <div class="card smooth-redirect" id="go-to-kiss">
+              <div class="card-face card-back"></div>
+              <div class="card-face card-front">
+                <img class="surprise-img" src="https://images.unsplash.com/photo-1511632765486-a01980e01a3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="">
+                <div class="caption">Hôn cái nào nèee 😘</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lá bài 4 - Chuyển sang file khác (mới thêm smooth-redirect) -->
+          <div class="card-container">
+            <div class="card smooth-redirect" id="go-to-gift">
+              <div class="card-face card-back"></div>
+              <div class="card-face card-front">
+                <img class="surprise-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="">
+                <div class="caption">Valentine này dành cho em/anh đó!</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="calendar-right">
+        <div class="month">• February •</div>
+        <table>
+          <thead><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td>1</td><td>2</td></tr>
+            <tr><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+            <tr><td>10</td><td>11</td><td>12</td><td>13</td><td class="valentines-day">14</td><td>15</td><td>16</td></tr>
+            <tr><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td></tr>
+            <tr><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+            <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal lá thư -->
+  <div id="letter-modal" onclick="closeModal(event)">
+    <div class="letter-wrapper" onclick="event.stopPropagation()">
+      <div class="letter-content">
+        <div class="letter-title">Gửi em yêu dấu nhất của anh</div>
+        <div id="typed-text"></div>
+        <div class="letter-sign" id="signature">
+          Với tất cả trái tim <span class="small-heart">❤️</span><br>
+          Anh của em 💌
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fullText = `Chào em, Valentine này anh không cần hoa, không cần socola... Anh chỉ cần được nói với em rằng: Từ ngày có em, mỗi buổi sáng anh thức dậy đều thấy lòng mình nhẹ nhàng hơn. Mỗi lần em cười, anh như được tiếp thêm sức mạnh để vượt qua mọi mệt mỏi. Em không chỉ là người yêu, mà còn là nhà, là bình yên, là cả thế giới nhỏ bé mà anh luôn muốn trở về.
+Anh biết mình không hoàn hảo, đôi khi vụng về, hay làm em buồn... Nhưng anh hứa, anh sẽ cố gắng mỗi ngày để xứng đáng với tình yêu em dành cho anh.
+Cảm ơn em vì đã xuất hiện, vì đã ở lại, và vì đã yêu anh theo cách rất riêng của em.
+Valentine này, và mãi mãi sau này, anh vẫn chỉ muốn nắm tay em, cùng đi qua mọi mùa trong đời.
+Yêu em nhiều lắm, hơn cả những lời anh viết được hôm nay.`;
+
+    let i = 0;
+    const speed = 50;
+
+    function typeWriter() {
+      const element = document.getElementById("typed-text");
+      if (i < fullText.length) {
+        if (fullText.charAt(i) === '\n') {
+          element.innerHTML += '<br>';
+        } else {
+          element.innerHTML += fullText.charAt(i);
+        }
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        document.getElementById("signature").style.opacity = "1";
+      }
+    }
+
+    function openLetter() {
+      const modal = document.getElementById("letter-modal");
+      document.getElementById("typed-text").innerHTML = "";
+      document.getElementById("signature").style.opacity = "0";
+      i = 0;
+      modal.classList.add("active");
+      modal.style.display = "flex";
+      setTimeout(typeWriter, 800);
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById("letter-modal")) {
+        const modal = document.getElementById("letter-modal");
+        modal.classList.remove("active");
+        setTimeout(() => {
+          modal.style.display = "none";
+        }, 1000);
+      }
+    }
+
+    document.getElementById("letter-card").onclick = openLetter;
+
+    document.getElementById("go-to-page2").onclick = function() {
+      const card = this;
+      if (card.classList.contains("clicking")) return;
+      card.classList.add("clicking");
+      setTimeout(() => {
+        window.location.href = "heartvip/index.html";
+      }, 900);
+    };
+
+    document.getElementById("go-to-kiss").onclick = function() {
+      const card = this;
+      if (card.classList.contains("clicking")) return;
+      card.classList.add("clicking");
+      setTimeout(() => {
+        window.location.href = "love/index.html";
+      }, 900);
+    };
+
+    document.getElementById("go-to-gift").onclick = function() {
+      const card = this;
+      if (card.classList.contains("clicking")) return;
+      card.classList.add("clicking");
+      setTimeout(() => {
+        window.location.href = "gif.html";
+      }, 900);
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById("letter-modal");
+        if (modal.classList.contains("active")) {
+          closeModal({ target: modal });
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

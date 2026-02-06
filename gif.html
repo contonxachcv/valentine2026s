@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hehe... bị cưỡng hôn rồi nha</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffebee;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    .gif-container {
+      position: relative;
+      width: 420px;
+      height: 420px;
+    }
+
+    .gif-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .text-overlay {
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #000000;
+      font-size: 3.4rem;
+      font-weight: bold;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      white-space: nowrap;
+      text-shadow: 
+        2px 2px 6px rgba(255, 255, 255, 0.9),
+        -2px -2px 6px rgba(255, 255, 255, 0.9),
+        3px 3px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .text-overlay.visible {
+      opacity: 1;
+    }
+
+    #text3 {
+      font-size: 3.6rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gif-container">
+    <img src="anh/hon.gif" alt="GIF animation">
+
+    <div class="text-overlay" id="text1">hehe</div>
+    <div class="text-overlay" id="text2">bị cưỡng hôn rồi nha</div>
+    <div class="text-overlay" id="text3">yêu bạn</div>
+  </div>
+
+  <script>
+    const text1 = document.getElementById('text1');
+    const text2 = document.getElementById('text2');
+    const text3 = document.getElementById('text3');
+
+    setTimeout(() => {
+      text1.classList.add('visible');
+    }, 300);
+
+    setTimeout(() => {
+      text1.classList.remove('visible');
+      setTimeout(() => {
+        text2.classList.add('visible');
+      }, 900);
+    }, 2800);
+
+    setTimeout(() => {
+      text2.classList.remove('visible');
+      setTimeout(() => {
+        text3.classList.add('visible');
+
+        setTimeout(() => {
+          window.location.href ="lichanh.html";
+        }, 2000);
+
+      }, 800);
+    }, 2800 + 3000);
+  </script>
+
+</body>
+</html>
