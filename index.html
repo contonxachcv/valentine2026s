@@ -38,31 +38,31 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: clamp(10px, 3vw, 30px);
-            width: 88%;
-            height: 88%;
-            padding: 10px;
+            gap: clamp(6px, 2vw, 16px);
+            width: 94%;
+            height: 94%;
+            padding: 6px;
             box-sizing: border-box;
         }
         h1 {
             color: #f06292;
-            font-size: clamp(18px, 4.5vw, 24px);
+            font-size: clamp(14px, 3.2vw, 18px);
             font-weight: bold;
-            margin-bottom: 12px;
-            text-shadow: 0 0 10px rgba(240, 98, 146, 0.4);
+            margin-bottom: 8px;
+            text-shadow: 0 0 6px rgba(240, 98, 146, 0.4);
             animation: glowText 3s ease-in-out infinite;
             text-align: center;
         }
         @keyframes glowText {
-            0%, 100% { text-shadow: 0 0 10px rgba(240, 98, 146, 0.4); }
-            50%      { text-shadow: 0 0 20px rgba(240, 98, 146, 0.7); }
+            0%, 100% { text-shadow: 0 0 6px rgba(240, 98, 146, 0.4); }
+            50%      { text-shadow: 0 0 12px rgba(240, 98, 146, 0.7); }
         }
         .avatar-wrapper {
-            width: clamp(100px, 25vw, 160px);
+            width: clamp(70px, 17vw, 100px);
             aspect-ratio: 1 / 1;
-            border-radius: 14px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
             animation: bounceAvatar 4s ease-in-out infinite;
         }
@@ -73,11 +73,11 @@
         }
         .avatar-wrapper:hover {
             transform: scale(1.08) rotate(3deg);
-            box-shadow: 0 12px 35px rgba(240, 98, 146, 0.4);
+            box-shadow: 0 8px 22px rgba(240, 98, 146, 0.4);
         }
         @keyframes bounceAvatar {
             0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-10px); }
+            50%      { transform: translateY(-6px); }
         }
         .password-section {
             display: flex;
@@ -85,56 +85,56 @@
             align-items: center;
         }
         input#password {
-            width: clamp(160px, 40vw, 210px);
-            padding: 10px;
-            font-size: clamp(15px, 3.8vw, 17px);
-            margin-bottom: 15px;
+            width: clamp(120px, 32vw, 160px);
+            padding: 7px;
+            font-size: clamp(13px, 3.1vw, 15px);
+            margin-bottom: 10px;
             border: 2px solid #f8bbd0;
-            border-radius: 10px;
+            border-radius: 7px;
             text-align: center;
             background-color: white;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
         input#password.active {
             border-color: #f06292;
-            box-shadow: 0 0 20px rgba(240, 98, 146, 0.5);
-            transform: scale(1.05);
+            box-shadow: 0 0 14px rgba(240, 98, 146, 0.5);
+            transform: scale(1.04);
         }
         input#password.shake {
             animation: shake 0.5s ease;
         }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-            20%, 40%, 60%, 80%      { transform: translateX(5px); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
+            20%, 40%, 60%, 80%      { transform: translateX(3px); }
         }
         .keypad {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin-bottom: 15px;
+            gap: 5px;
+            margin-bottom: 10px;
         }
         .keypad button {
-            width: clamp(45px, 11vw, 58px);
-            height: clamp(45px, 11vw, 58px);
-            font-size: clamp(17px, 4vw, 20px);
+            width: clamp(32px, 8vw, 42px);
+            height: clamp(32px, 8vw, 42px);
+            font-size: clamp(13px, 3.2vw, 16px);
             border: none;
             background-color: white;
-            border-radius: 10px;
+            border-radius: 7px;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
             transition: all 0.2s ease;
         }
         .keypad button:hover {
             background-color: #f8bbd0;
             color: #c2185b;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(240, 98, 146, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(240, 98, 146, 0.3);
         }
         .keypad button:active {
             transform: translateY(0);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
         }
         .keypad button.zero {
             grid-column: 2;
@@ -144,42 +144,42 @@
             color: white;
         }
         .submit {
-            width: clamp(50px, 12vw, 62px);
-            height: clamp(50px, 12vw, 62px);
-            font-size: clamp(18px, 4.5vw, 22px);
+            width: clamp(38px, 9vw, 48px);
+            height: clamp(38px, 9vw, 48px);
+            font-size: clamp(14px, 3.5vw, 18px);
             border: none;
             background-color: #f06292;
             color: white;
             border-radius: 50%;
             cursor: pointer;
-            box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
+            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.4);
             transition: all 0.3s ease;
             animation: glowSubmit 3s ease-in-out infinite;
         }
         .submit:hover {
             transform: scale(1.15) rotate(10deg);
-            box-shadow: 0 10px 30px rgba(240, 98, 146, 0.6);
+            box-shadow: 0 7px 22px rgba(240, 98, 146, 0.6);
         }
         .submit:active {
             transform: scale(0.92);
         }
         @keyframes glowSubmit {
-            0%, 100% { box-shadow: 0 8px 25px rgba(240, 98, 146, 0.4); }
-            50%      { box-shadow: 0 12px 35px rgba(240, 98, 146, 0.7); }
+            0%, 100% { box-shadow: 0 5px 18px rgba(240, 98, 146, 0.4); }
+            50%      { box-shadow: 0 9px 26px rgba(240, 98, 146, 0.7); }
         }
         .sparkle {
             position: absolute;
-            width: 4px;
-            height: 4px;
+            width: 2.5px;
+            height: 2.5px;
             background: #fff;
             border-radius: 50%;
-            box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
             animation: sparkle 5s infinite ease-in-out;
             z-index: 0;
         }
         @keyframes sparkle {
             0%, 100% { opacity: 0; transform: scale(0.5); }
-            50%      { opacity: 0.9; transform: scale(1.3); }
+            50%      { opacity: 0.85; transform: scale(1.15); }
         }
     </style>
 </head>
@@ -211,7 +211,7 @@
 
         <script>
             function createSparkles() {
-                for (let i = 0; i < 20; i++) {
+                for (let i = 0; i < 12; i++) {  /* giảm sparkle để nhẹ hơn */
                     const sparkle = document.createElement("div");
                     sparkle.classList.add("sparkle");
                     sparkle.style.left = `${Math.random() * 100}%`;

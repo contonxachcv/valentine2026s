@@ -8,7 +8,7 @@
   <style>
     body {
       margin: 0;
-      padding: 15px;
+      padding: 8px;
       background: #d9c2a6;
       display: flex;
       justify-content: center;
@@ -18,19 +18,19 @@
     }
 
     .frame {
-      width: 90%;
-      max-width: 800px;
+      width: 96%;
+      max-width: 580px;          /* nhỏ hơn nữa */
       background: white;
-      padding: 30px;
-      border: 12px solid #000;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      padding: 16px;             /* giảm padding */
+      border: 9px solid #000;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.35);
       position: relative;
       overflow: visible;
     }
 
     .decor-flower {
       position: absolute;
-      width: 180px;
+      width: 120px;              /* nhỏ hơn */
       height: auto;
       opacity: 0;
       z-index: 10;
@@ -38,20 +38,20 @@
       animation: flowerAppear 2s ease-out forwards 0.5s;
     }
 
-    .decor-flower.left { top: -60px; left: -60px; transform: rotate(-15deg); }
-    .decor-flower.right { top: -60px; right: -75px; transform: rotate(15deg); }
+    .decor-flower.left { top: -45px; left: -45px; transform: rotate(-15deg); }
+    .decor-flower.right { top: -45px; right: -55px; transform: rotate(15deg); }
 
     @keyframes flowerAppear {
-      0% { opacity: 0; transform: scale(0.6) translateY(40px) rotate(var(--rotate, 0deg)); }
+      0% { opacity: 0; transform: scale(0.6) translateY(25px) rotate(var(--rotate, 0deg)); }
       100% { opacity: 0.95; transform: scale(1) translateY(0) rotate(var(--rotate, 0deg)); }
     }
 
     .title {
       text-align: center;
       font-family: 'Great Vibes', cursive;
-      font-size: 4.2rem;
+      font-size: 2.9rem;         /* nhỏ hơn */
       color: #1a0f05;
-      margin: 0 0 30px;
+      margin: 0 0 18px;
       opacity: 0;
       animation: fadeIn 1.5s forwards 0.5s;
     }
@@ -61,25 +61,47 @@
     .content {
       display: flex;
       flex-wrap: wrap;
-      gap: 40px;
+      gap: 20px;                 /* giảm gap */
       justify-content: space-between;
     }
 
     .photos-left {
       flex: 1;
-      min-width: 280px;
-      max-width: 380px;
+      min-width: 220px;
+      max-width: 300px;
     }
 
     .photos {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 12px;
     }
 
     .card-container {
       perspective: 1000px;
-      height: 240px;
+      height: 180px;             /* nhỏ hơn */
+    }
+
+    .mysterious-blink {
+      animation: mysteriousBlink 3.2s infinite ease-in-out;
+    }
+
+    .mysterious-blink.smooth-redirect.clicking,
+    .mysterious-blink.clicking {
+      animation: none !important;
+    }
+
+    @keyframes mysteriousBlink {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+        opacity: 0.94;
+      }
     }
 
     .card {
@@ -89,8 +111,8 @@
       transform-style: preserve-3d;
       transition: transform 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55);
       cursor: pointer;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      border-radius: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
     }
 
     .card.flipped { transform: rotateY(180deg); }
@@ -100,12 +122,12 @@
       width: 100%;
       height: 100%;
       backface-visibility: hidden;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 15px;
+      padding: 10px;
       box-sizing: border-box;
       text-align: center;
     }
@@ -115,31 +137,12 @@
       color: #5d2e1e;
       font-family: 'Great Vibes', cursive;
       font-weight: 600;
-      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 15px 10px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .card-back::before {
-      font-size: 2.8rem;
-      margin-top: 10px;
-      letter-spacing: 2px;
-      color: #8B4513;
-      text-align: center;
-      width: 100%;
-    }
-
-    .card-back::after {
-      font-family: 'Dancing Script', cursive;
-      font-size: 1.4rem;
-      color: #c71585;
-      margin-bottom: 15px;
-      opacity: 0.9;
+      padding: 10px 8px;
     }
 
     .card-front {
@@ -148,33 +151,32 @@
       flex-direction: column;
       font-family: 'Dancing Script', cursive;
       color: #4a0e0e;
-      font-size: 1.3rem;
+      font-size: 1.1rem;
     }
 
     .surprise-img {
-      max-width: 75%;
-      max-height: 55%;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      max-width: 65%;            /* nhỏ hơn */
+      max-height: 50%;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
     }
 
     .caption {
-      margin-top: 10px;
-      font-size: 1.2rem;
+      margin-top: 6px;
+      font-size: 1rem;
       color: #c71585;
       font-family: 'Courgette', cursive;
     }
 
-    /* Hiệu ứng mượt cho thẻ chuyển trang */
     .smooth-redirect {
       transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .smooth-redirect.clicking {
-      transform: scale(1.12) translateY(-12px);
-      opacity: 0.35;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      transform: scale(1.1) translateY(-10px);
+      opacity: 0.4;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
     }
 
     .smooth-redirect.clicking .card-front,
@@ -182,7 +184,6 @@
       opacity: 0.4;
     }
 
-    /* Modal lá thư */
     #letter-modal {
       display: none;
       position: fixed;
@@ -202,16 +203,15 @@
     }
 
     .letter-wrapper {
-      width: 85vw;
-      max-width: 920px;
+      width: 92vw;
+      max-width: 720px;
       aspect-ratio: 16 / 9;
       background: url('anh/backlathu.png') center/cover no-repeat;
-      border-radius: 20px;
-      box-shadow: 0 25px 70px rgba(0,0,0,0.65);
+      border-radius: 14px;
+      box-shadow: 0 18px 55px rgba(0,0,0,0.6);
       overflow: hidden;
       position: relative;
-      cursor: default;
-      transform: scale(0.65) rotateX(15deg) translateY(30px);
+      transform: scale(0.7) rotateX(10deg) translateY(20px);
       opacity: 0;
       transition: all 1s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
@@ -223,26 +223,25 @@
 
     .letter-content {
       position: absolute;
-      inset: 6% 9% 9% 9%;
-      background: rgba(255, 248, 240, 0.93);
+      inset: 7% 8% 8% 8%;
+      background: rgba(255, 248, 240, 0.94);
       border: 3px dashed #c71585;
-      border-radius: 14px;
-      padding: 5% 7%;
+      border-radius: 12px;
+      padding: 5% 6%;
       overflow-y: auto;
       font-family: 'Dancing Script', cursive;
       color: #3a0a0a;
-      font-size: clamp(1.3rem, 4vw, 2rem);
-      line-height: 1.65;
+      font-size: clamp(1.1rem, 3.6vw, 1.6rem);
+      line-height: 1.55;
       text-align: left;
     }
 
     .letter-title {
       font-family: 'Great Vibes', cursive;
-      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-size: clamp(1.9rem, 5vw, 3rem);
       color: #c71585;
       text-align: center;
-      margin: 0 0 1.2rem 0;
-      line-height: 1.1;
+      margin: 0 0 0.9rem 0;
     }
 
     #typed-text {
@@ -252,37 +251,42 @@
 
     .letter-sign {
       text-align: right;
-      font-size: 2rem;
+      font-size: 1.6rem;
       color: #8b0000;
-      padding-top: 1.8rem;
+      padding-top: 1.3rem;
       opacity: 0;
       transition: opacity 2s ease;
     }
 
-    .small-heart { color: #ff1493; font-size: 2.4rem; }
+    .small-heart { color: #ff1493; font-size: 1.8rem; }
+
     .calendar-right {
       flex: 1;
-      min-width: 280px;
+      min-width: 220px;
       text-align: center;
       opacity: 0;
       animation: fadeIn 1.2s forwards 1.6s;
     }
 
-    .month { font-family: 'Parisienne', cursive; font-size: 2.2rem; color: #2c1a0d; margin-bottom: 15px; }
+    .month { 
+      font-family: 'Parisienne', cursive; 
+      font-size: 1.75rem; 
+      color: #2c1a0d; 
+      margin-bottom: 10px; 
+    }
 
     table { 
       margin: 0 auto; 
       border-collapse: collapse; 
-      font-size: 1.1rem; 
+      font-size: 0.95rem; 
       width: 100%; 
-      max-width: 360px; 
+      max-width: 300px;
     }
 
     th, td { 
-      padding: 10px; 
+      padding: 7px; 
       border: 1px solid #eee; 
       text-align: center; 
-      position: relative; 
     }
 
     th { background: #f8f8f8; font-weight: bold; }
@@ -300,8 +304,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 180%;
-      height: 180%;
+      width: 160%;
+      height: 160%;
       background: url('anh/traitim.png') center/contain no-repeat;
       pointer-events: none;
       z-index: 1;
@@ -311,27 +315,47 @@
 
     @keyframes heartbeat {
       0%,40%,80%,100% { transform: scale(1); }
-      20% { transform: scale(1.25); }
-      60% { transform: scale(1.15); }
+      20% { transform: scale(1.2); }
+      60% { transform: scale(1.12); }
     }
 
     @keyframes heartbeat-child {
       0%,40%,80%,100% { transform: translate(-50%, -50%) scale(1); }
-      20% { transform: translate(-50%, -50%) scale(1.12); }
-      60% { transform: translate(-50%, -50%) scale(1.06); }
+      20% { transform: translate(-50%, -50%) scale(1.1); }
+      60% { transform: translate(-50%, -50%) scale(1.05); }
     }
 
-    @media (max-width: 800px) {
-      .content { flex-direction: column; gap: 30px; }
+    .surprise-hint {
+      margin-top: 16px;
+      text-align: center;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1.4rem;
+      color: #000000;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      opacity: 0.95;
+      transition: all 0.4s ease;
+    }
+
+    .surprise-hint:hover {
+      transform: scale(1.05);
+      color: #222222;
+      opacity: 1;
+    }
+
+    @media (max-width: 650px) {
+      .content { flex-direction: column; gap: 18px; }
       .photos { grid-template-columns: repeat(2, 1fr); }
-      .title { font-size: 3.5rem; }
-      .decor-flower { width: 140px; }
+      .title { font-size: 2.5rem; }
+      .decor-flower { width: 100px; }
     }
 
-    @media (max-width: 500px) {
+    @media (max-width: 480px) {
       .photos { grid-template-columns: 1fr; }
-      .letter-wrapper { width: 94vw; }
-      .letter-content { font-size: clamp(1.1rem, 4.5vw, 1.6rem); }
+      .letter-wrapper { width: 96vw; }
+      .letter-content { font-size: clamp(1rem, 4vw, 1.4rem); }
+      .surprise-hint { font-size: 1.3rem; margin-top: 12px; }
+      .mysterious-blink { animation-duration: 4s; }
     }
   </style>
 </head>
@@ -347,18 +371,16 @@
       <div class="photos-left">
         <div class="photos">
 
-          <!-- Lá bài 1 - Mở thư -->
-          <div class="card-container">
+          <div class="card-container mysterious-blink">
             <div class="card" id="letter-card">
               <div class="card-face card-back"></div>
               <div class="card-face card-front">
-                <div style="font-size:1.8rem; color:#c71585;">Mở thư...</div>
+                <div style="font-size:1.5rem; color:#c71585;">Mở thư...</div>
               </div>
             </div>
           </div>
 
-          <!-- Lá bài 2 - Chuyển trang mượt mà -->
-          <div class="card-container">
+          <div class="card-container mysterious-blink">
             <div class="card smooth-redirect" id="go-to-page2">
               <div class="card-face card-back"></div>
               <div class="card-face card-front">
@@ -368,8 +390,7 @@
             </div>
           </div>
 
-          <!-- Lá bài 3 - Chuyển sang love/index.html -->
-          <div class="card-container">
+          <div class="card-container mysterious-blink">
             <div class="card smooth-redirect" id="go-to-kiss">
               <div class="card-face card-back"></div>
               <div class="card-face card-front">
@@ -379,8 +400,7 @@
             </div>
           </div>
 
-          <!-- Lá bài 4 - Chuyển sang file khác (mới thêm smooth-redirect) -->
-          <div class="card-container">
+          <div class="card-container mysterious-blink">
             <div class="card smooth-redirect" id="go-to-gift">
               <div class="card-face card-back"></div>
               <div class="card-face card-front">
@@ -406,11 +426,14 @@
             <tr><td>31</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
           </tbody>
         </table>
+
+        <div class="surprise-hint">
+          Bấm vào 4 bất ngờ đi nèee~ ❤️
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal lá thư -->
   <div id="letter-modal" onclick="closeModal(event)">
     <div class="letter-wrapper" onclick="event.stopPropagation()">
       <div class="letter-content">

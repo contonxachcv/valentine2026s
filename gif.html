@@ -16,32 +16,34 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-end;     /* ← thay đổi: đẩy xuống dưới cùng */
+      padding-bottom: 10vh;       /* ← thêm khoảng cách cách đáy một chút, điều chỉnh được */
       font-family: Arial, "Segoe UI", sans-serif;
       overflow: hidden;
     }
 
     .gif-container {
       position: relative;
-      width: 420px;
-      height: 420px;
+      width: 260px;
+      height: 260px;
+      margin-bottom: 15vh;         /* ← thêm khoảng trống dưới nếu cần */
     }
 
     .gif-container img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
     }
 
     .text-overlay {
       position: absolute;
-      top: -20%;
+      top: -10%;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate(-50%, -50%);
       color: #000000;
-      font-size: 3.4rem;
+      font-size: 2rem;
       font-weight: bold;
       text-align: center;
       pointer-events: none;
@@ -49,17 +51,21 @@
       transition: opacity 0.8s ease;
       white-space: nowrap;
       text-shadow: 
-        2px 2px 6px rgba(255, 255, 255, 0.9),
-        -2px -2px 6px rgba(255, 255, 255, 0.9),
-        3px 3px 10px rgba(0, 0, 0, 0.4);
+        1px 1px 4px rgba(255, 255, 255, 0.9),
+        -1px -1px 4px rgba(255, 255, 255, 0.9),
+        2px 2px 6px rgba(0, 0, 0, 0.3);
     }
 
     .text-overlay.visible {
       opacity: 1;
     }
 
+    #text2 {
+      font-size: 1.9rem;
+    }
+
     #text3 {
-      font-size: 3.6rem;
+      font-size: 2.1rem;
     }
   </style>
 </head>
@@ -86,8 +92,8 @@
       text1.classList.remove('visible');
       setTimeout(() => {
         text2.classList.add('visible');
-      }, 900);
-    }, 2800);
+      }, 800);
+    }, 2400);
 
     setTimeout(() => {
       text2.classList.remove('visible');
@@ -95,11 +101,11 @@
         text3.classList.add('visible');
 
         setTimeout(() => {
-          window.location.href ="lichanh.html";
-        }, 2000);
+          window.location.href = "lichanh.html";
+        }, 1600);
 
       }, 800);
-    }, 2800 + 3000);
+    }, 2400 + 2600);
   </script>
 
 </body>
